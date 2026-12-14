@@ -1,0 +1,23 @@
+services:
+  simulation:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fpv-coursework:ardupilot
+    container_name: fpv-coursework
+    init: true
+    stdin_open: true
+    tty: true
+ 
+    volumes:
+      - ./:/workspace/fpv_labs
+ 
+    ports:
+      - "5760:5760/tcp"
+      - "14550:14550/udp"
+      - "14551:14551/udp"
+      - "127.0.0.1:6080:6080"
+ 
+    command: ["/usr/local/bin/start-fpv.sh"]
+ 
+    shm_size: "4gb"

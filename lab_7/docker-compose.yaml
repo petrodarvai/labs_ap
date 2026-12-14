@@ -1,0 +1,47 @@
+name: fpv-lab7
+
+services:
+  simulation:
+    build:
+      context: ../lab_2
+      dockerfile: Dockerfile
+    image: fpv-coursework:ardupilot
+    container_name: fpv-lab7-sim
+    init: true
+
+    volumes:
+      - ./:/lab
+      - sitl-data:/sitl
+
+    ports:
+      - "127.0.0.1:6081:6081"
+      - "127.0.0.1:6082:6082"
+
+    command: ["bash", "/lab/simulation/start-sim.sh"]
+
+    shm_size: "2gb"
+
+  qgc:
+    build:
+      context: ./qgc
+    image: fpv-lab7-qgc:5.1.5-2
+    container_name: fpv-lab7-qgc
+    init: true
+    network_mode: "service:simulation"
+
+    depends_on:
+      - simulation
+
+    volumes:
+      - ./:/lab
+      - ./logs:/logs
+      - qgc-home:/home/qgc
+
+    environment:
+      TZ: Europe/Kyiv
+
+    shm_size: "1gb"
+
+volumes:
+  sitl-data:
+  qgc-home:

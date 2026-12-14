@@ -1,0 +1,6 @@
+logs/*
+!logs/Telemetry/
+!logs/Missions/
+__pycache__/
+*.pyc
+~$*
